@@ -179,8 +179,8 @@ filters, for example `{log_source="remote_syslog"} | syslog_proc_id="123"`.
 When both location defaults are set, transport `protocol` also moves to
 structured metadata; use `| protocol="udp"` or `| protocol="tcp"` to filter it.
 The explicit `service_name="loki.source.syslog"` retains the previous inferred
-service name. This requires a Loki backend that accepts structured metadata;
-the current lab supports it. See [Loki limits](https://grafana.com/docs/loki/latest/configure/)
+service name. This requires a Loki backend that accepts structured metadata.
+See [Loki limits](https://grafana.com/docs/loki/latest/configure/)
 and [Alloy structured metadata](https://grafana.com/docs/alloy/latest/reference/components/loki/loki.process/).
 
 `netbox_id` remains the inventory identity when a device is renamed or its

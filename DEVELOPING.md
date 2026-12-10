@@ -112,8 +112,8 @@ cross-repository source synchronization is required.
 ## Documentation and local records
 
 Maintain the operator, architecture and build/test guides alongside behavior
-changes. Keep public placeholder examples under `examples/`. The original
-`PLAN.md` remains a design reference; current behavior is described by the guides.
+changes. Keep public placeholder examples under `examples/`. See the
+[network monitoring guide](docs/network-monitoring.md) for the current design.
 
 Historical audits, plans, investigations and captured execution evidence are
 kept in the ignored `.local-docs/` archive for this workspace. New runtime test
