@@ -18,12 +18,12 @@ prometheus.scrape "default" {
 	forward_to = []
 }
 
-// Scrape metrics from a remote service "microsample"
-prometheus.scrape "loki_lab_e96f52" {
+// Replace the documentation address with your metrics endpoint.
+prometheus.scrape "example_service" {
 	targets = [
 		{
-			job         = "microsample-0",
-			__address__ = "10.200.100.182:8080",
+			job         = "example-service",
+			__address__ = "192.0.2.10:8080",
 		},
 	]
 	forward_to = []
@@ -34,7 +34,7 @@ loki.source.syslog "local" {
 	listener {
 		address  = ":51898"
 		protocol = "udp"
-		labels   = {component = "loki.source.syslog", protocol = "udp", juju_unit = "alloy/2"}
+		labels   = {component = "loki.source.syslog", protocol = "udp", juju_unit = "alloy-nm/0"}
 	}
 
 	forward_to = [loki.write.local.receiver]
