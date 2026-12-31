@@ -58,7 +58,7 @@ def deployment(artifact):
     if os.environ.get("TEST_MODEL_IS_NONPRODUCTION") != "yes":
         pytest.fail("Set TEST_MODEL_IS_NONPRODUCTION=yes after verifying the selected model")
     base = os.environ.get("TEST_BASE", "ubuntu@24.04")
-    assert base in {"ubuntu@22.04", "ubuntu@24.04"}
+    assert base in {"ubuntu@22.04", "ubuntu@24.04", "ubuntu@26.04"}
     juju = jubilant.Juju(model=model, wait_timeout=1200)
     identity = json.loads(juju.cli("show-model", model, "--format=json", include_model=False))
     assert len(identity) == 1

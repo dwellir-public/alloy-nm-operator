@@ -56,9 +56,9 @@ Run the `Release Charm to Charmhub and GitHub` workflow manually from `main`:
 gh workflow run release.yml --ref main
 ```
 
-The workflow builds separate amd64 artifacts on Ubuntu 22.04 and 24.04. Once
-both builds succeed, it uploads each artifact to `latest/edge` and creates a
-GitHub prerelease with both artifacts and their Charmhub revision numbers.
+The workflow builds separate amd64 artifacts on Ubuntu 22.04, 24.04 and
+26.04. Once all builds succeed, it uploads each artifact to `latest/edge` and creates a
+GitHub prerelease with all artifacts and their Charmhub revision numbers.
 The release workflow has no code test gate. Each uploaded artifact receives
 its own Charmhub revision, including the first release.
 

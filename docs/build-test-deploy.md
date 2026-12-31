@@ -65,10 +65,12 @@ configuration removal, invalid-slug recovery and syslog-only applications.
 ```bash
 charmcraft pack --platform ubuntu@22.04:amd64
 charmcraft pack --platform ubuntu@24.04:amd64
+charmcraft pack --platform ubuntu@26.04:amd64
 ```
 
-Expected artifacts are `alloy-nm_ubuntu@22.04-amd64.charm` and
-`alloy-nm_ubuntu@24.04-amd64.charm`. Verify each built inventory:
+Expected artifacts are `alloy-nm_ubuntu@22.04-amd64.charm`,
+`alloy-nm_ubuntu@24.04-amd64.charm` and `alloy-nm_ubuntu@26.04-amd64.charm`.
+Verify each built inventory:
 
 ```bash
 python3 tools/dependency_bom.py \
@@ -76,7 +78,7 @@ python3 tools/dependency_bom.py \
   --base ubuntu@24.04 --arch amd64 --output build/runtime-24.cdx.json
 ```
 
-Use the corresponding artifact and base for 22.04. Fresh installations pin Alloy
+Use the corresponding artifact and base for 22.04 and 26.04. Fresh installations pin Alloy
 1.20.1-1. Builds include the unchanged, checksum-pinned `cos-tool` binary.
 
 ## Explicit live artifact test
@@ -94,7 +96,7 @@ TEST_BASE=ubuntu@24.04 \
 uv run pytest tests/integration -q
 ```
 
-Repeat for 22.04 with its matching artifact/base. The suite skips when no explicit
+Repeat for 22.04 and 26.04 with their matching artifacts and bases. The suite skips when no explicit
 model or artifact is provided. This command deploys a workload and incurs the
 selected model's machine cost; use a disposable lab model.
 

@@ -5,7 +5,7 @@ with Grafana Alloy, and forwards metrics to Mimir and logs to Loki. It also keep
 the original `alloy-vm` features: host metrics, manual scrape jobs, related
 workload metrics and logs, journald, syslog reception and Grafana Cloud forwarding.
 
-Supported machines: **Ubuntu 22.04 or 24.04, amd64**. Fresh deployments install
+Supported machines: **Ubuntu 22.04, 24.04 or 26.04, amd64**. Fresh deployments install
 Alloy **1.20.1-1**. Run one collector unit per application; choose different
 inventory scopes for additional applications. Coordinated HA is not implemented.
 
